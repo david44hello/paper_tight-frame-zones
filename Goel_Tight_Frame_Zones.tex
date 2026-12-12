@@ -1,0 +1,695 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,array,booktabs,tikz,placeins}
+\usetikzlibrary{patterns,arrows.meta}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={Equal-width tight-frame cases and spectral bounds for the spherical zone-inradius conjecture},pdfauthor={Dave Goel}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheoremstyle{question}{8pt}{6pt}{\normalfont}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{question}
+\newtheorem{question}[theorem]{Open Question}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\angdist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\definecolor{oldgreen}{HTML}{C8E6D3}
+\definecolor{newgreen}{HTML}{146345}
+\definecolor{unresolved}{HTML}{FFFFFF}
+\definecolor{inkblue}{HTML}{1A4765}
+\title[Spectral bounds for spherical zones]{Equal-width tight-frame cases and spectral bounds for the spherical zone--inradius conjecture}
+\author{Dave Goel}
+\date{}
+\subjclass[2020]{Primary 52C17, 52C35}
+\keywords{spherical zone, inradius, tight frame, spherical covering}
+\begin{document}
+\makeatletter
+\AddToHook{cmd/@setauthors/after}{\par\medskip
+ \centerline{\footnotesize First version: December 12, 2026. This version: December 12, 2026.}}
+\makeatother
+\begin{abstract}
+The spherical zone--inradius conjecture asks whether the widths of equatorial bands and the inradii of all uncovered components together amount to at least a half-turn. We prove the conjecture at every common width when the poles form a tight frame of rank at least nine and their number is at most five quarters of their rank. For any fixed multiple below the golden ratio, the conclusion holds in sufficiently high rank whenever the number of poles is at most that multiple of the rank. We start with a signed sum of maximum norm and construct centers for sign patterns obtained by reversing one sign. For unequal widths we give lower bounds when the number of poles exceeds their rank by one, two or three.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+On the unit sphere in a real Euclidean space of dimension at least two, a band of width $2\alpha$ around an equator, $0<\alpha<\pi/2$, leaves two caps of radius $\pi/2-\alpha$. Thus the width and the two radii add up to $\pi$. For several bands the gaps can be small and numerous. Can the sum fall below $\pi$ if we count the radius of a largest inscribed ball in every gap?
+
+Let $L=\pi/2$. Consider $n$ closed \emph{zones}. The $i$th has unit pole $u_i$ and half-width $\beta_i\in(0,L]$ and consists of all points $x$ of the sphere with $|u_i^Tx|\le\sin\beta_i$. Distances are angular. We call each connected component of the uncovered set a \emph{cell}. Opposite cells have equal inradii. Dividing by two and counting one inradius $r_j$ per pair, the conjecture in \cite[\S2.3, Conjecture~2]{BL} becomes\footnote{Polyanskii \cite[p.~5, Conjecture~8]{P} prints the name Maxim Didid and the bound $2\pi$. The one-zone example gives $\pi$. We follow Bezdek and L\'angi \cite{BL}.}
+\begin{equation}\label{target}
+ \Phi:= B+\sum_{j=1}^m r_j\ \ge L,\qquad B:=\sum_{i=1}^n\beta_i .
+\end{equation}
+Here an inradius is the supremum of the radii of inscribed open spherical balls. The number of pairs $m$ can be difficult to determine from the poles and widths. Our first result dispenses with this count. In orthonormal coordinates on the pole span let
+\[
+ U=[u_1,\ldots,u_n],\qquad d=\operatorname{rank}U,\qquad
+ q=n-d,\qquad F=UU^T .
+\]
+We call $q$ the \emph{excess}. The poles form a \emph{tight frame} when $F=(n/d)I_d$. Equivalently, $\sum_i(u_i^Tx)^2=n/d$ in every unit direction $x$ in their span.
+
+\begin{theorem}\label{main}
+Suppose the poles form a tight frame and the zones have a common half-width. If $d\ge9$ and $n\le 5d/4$, then \eqref{target} holds. For any tight frame with $n\ge3$ and any common half-width, put $\rho=q/d$. Then
+\begin{equation}\label{linear}
+  \Phi\ge\sqrt d\,g(\rho),\qquad
+  g(\rho)=\frac{1}{1+\rho}-\rho .
+\end{equation}
+In particular, for every fixed $1\le a<(1+\sqrt5)/2$, the conjecture holds at all common widths when $n\le ad$ and $d$ is sufficiently large in terms of $a$.
+\end{theorem}
+
+\clearpage
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.222cm,y=.51cm,font=\small]
+\node at (28,8.5) {Equally wide zones with tight-frame poles \qquad $q=n-d$};
+\foreach \xx/\which in {0/Before,32/After}{
+ \begin{scope}[shift={(\xx,0)}]
+ \node[font=\bfseries] at (13.5,7.45) {\which};
+ \fill[unresolved] (1.5,.5) rectangle (27.5,6.5);
+ \fill[pattern=north east lines,pattern color=black!38] (1.5,.5) rectangle (27.5,6.5);
+ \fill[oldgreen] (1.5,.5) rectangle (27.5,1.5);
+ \fill[oldgreen] (1.5,1.5) rectangle (2.5,6.5);
+ \ifnum\xx>0
+  \foreach \q/\start in {2/8,3/10,4/13,5/15,6/17}{
+    \fill[newgreen] (\start-.5,\q-.5) rectangle (27.5,\q+.5);
+    \node[font=\footnotesize\bfseries,text=white,anchor=west,inner sep=1.8pt] at (\start-.5,\q) {\start};
+  }
+ \fi
+ \foreach \q in {1,...,6}{
+   \node[anchor=east] at (1.4,\q) {\q};
+   \draw[white] (1.5,\q+.5)--(27.5,\q+.5);
+ }
+ \draw (1.5,.5) rectangle (27.5,6.5);
+ \draw (.6,3.5) node[xshift=-.55cm,rotate=90] {excess $q$};
+ \foreach \dd in {2,6,10,14,18,22,26}{
+   \draw (\dd,.5)--(\dd,.34) node[below,inner sep=2pt]{\dd};
+ }
+ \node at (14.5,-.81) {pole rank $d$};
+ \end{scope}
+}
+\foreach \xx/\col/\lab in {-2/oldgreen/{Earlier or elementary},21/newgreen/{Selected new ranges},42/unresolved/{Other cases}}{
+ \filldraw[fill=\col] (\xx,-2.05) rectangle ++(1.5,.6);
+ \ifnum\xx=42 \fill[pattern=north east lines,pattern color=black!38] (\xx,-2.05) rectangle ++(1.5,.6);\fi
+ \node[anchor=west] at (\xx+2,-1.75) {\lab};
+}
+\end{tikzpicture}
+\caption{Sufficient ranges for every common width. The pale regions are the circle and the regular simplex up to changes of signs. The dark intervals continue to the right. Their starting ranks use Corollary~\ref{smallcounts} for $q=2,3$ and \eqref{linear} for $q=4,5,6$, improving on the simpler quarter-rank condition. No sharpness is claimed.}\label{ranges}
+\end{figure}
+\begin{table}[h]
+\centering\small
+\caption{Earlier cases and new bounds for the zone--inradius inequality.}\label{comparison}
+\begin{tabular}{@{}p{.465\linewidth}@{\hspace{.05\linewidth}}p{.465\linewidth}@{}}
+\toprule
+Before & After (this paper)\\ \midrule
+The four-zone and two-pair theorems \cite{A} use counts of zones or gaps. For $n\ge5$, the empty-cap result of \cite{JP} and symmetry give the common-width simplex case $q=1$. &
+Tight frames satisfy \eqref{target} at every common width throughout the ranges in Figure~\ref{ranges}. The allowed excess can grow in proportion to the rank.\\[5pt]
+The four-zone theorem and the auxiliary construction for two cuts in \cite[p.~7]{A} also control three zones cutting one inscribed ball. &
+Simultaneous cuts in distinct cells give lower bounds in terms of the pole matrix and individual widths for $1\le q\le3$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+For a covering, \eqref{target} is the zone theorem of Jiang and Polyanskii \cite{JP}. For one pair of cells and $B<L$, Polyanskii's enclosure theorem \cite[Theorem~5]{P} places the union inside a zone of half-width $B$. Its two polar caps give the required inradii. At the other extreme, when all widths vanish, the resulting cells, called chambers, have closures covering the sphere and the result follows from Bezdek and Schneider \cite{BS} in dimensions $d\ge3$. The survey states the conjecture in ambient dimension at least three. We include the circle by measuring arcs. The four-zone and two-pair results in Table~\ref{comparison} are from the preprint \cite[Theorem~1.1]{A}.
+
+Theorem~\ref{main} requires neither a count of the gaps nor the four-zone theorem. Starting with a signed sum of maximum norm, we reverse one sign at a time. We then adjust the coefficient of that pole to bound the corresponding chamber radius. We also give a projection estimate for poles that need not form a tight frame. If the conjecture fails, Section~\ref{minimum} selects a counterexample minimizing $\Phi$ at the least failing count $n$, with both $m$ and $d$ below $n$.
+
+For unequal widths we start with a basis of poles and cut its cells by the remaining zones. The bound for three simultaneous cuts follows from the four-zone theorem by the auxiliary construction used for two cuts in \cite[p.~7]{A}. Averaging the resulting estimates over bases yields bounds in terms of the frame operator $F$. For example, Section~\ref{volume} treats six poles at the vertices of a regular simplex with one half-width of $17^\circ$ and the other five of $1^\circ$. The general conjecture remains open.
+
+
+\clearpage
+\section{Common widths and signs}\label{projection}
+
+\subsection{Cells and clearances}
+A cell has a fixed sign $s_i$ for each $u_i^Tx$. Conversely the inequalities $s_i u_i^Tx>\sin\beta_i$ define a connected set whenever it is nonempty, since normalizing a segment between solutions preserves the inequalities. For a sign choice $s$, the \emph{signed clearance} at $x$ is the minimum over $i$ of the allowed cap radius $L-\beta_i$ minus the distance from $x$ to $s_i u_i$. Its maximum $h_s$ and the cell radius $r_s$ are
+\[
+ h_s=\max_{\norm{x}=1}\min_i\{\arcsin(s_i u_i^Tx)-\beta_i\},
+ \qquad r_s=[h_s]_+,\qquad [a]_+=\max(a,0).
+\]
+Indeed, the $i$th open cap is centered at $s_i u_i$ and has radius $L-\beta_i$. An open ball of radius $r>0$ about $x$ fits in this cap precisely when $\angdist(x,s_i u_i)+r\le L-\beta_i$. This gives the formula for the inradius, with zero for every empty cell. We sum over the $2^{n-1}$ sign pairs $\{s,-s\}$, using that $r_{-s}=r_s$.
+
+Projecting a center of positive clearance onto the pole span and normalizing can only increase its signed scalar products. Conversely, a center in the span gives the same clearances in the ambient space. Thus the positive parts depend only on the Gram matrix and the widths. Rank one gives nested zones. In rank two the covered length on the circle is at most $4B$ and the uncovered length equals $4\sum_j r_j$. Henceforth $d\ge2$ and we work on $\sph^{d-1}$ unless an ambient space is specified.
+
+\subsection{How many chambers suffice?}
+Let $H(s)$ denote the radius for sign pair $s$ at zero widths, assigning zero to an absent chamber. Increasing every half-width to $\alpha$ subtracts exactly $\alpha$ from the signed clearance. Thus
+\begin{equation}\label{chambers}
+ \Phi=n\alpha+\sum_s[H(s)-\alpha]_+
+ \ \ge\ \sum_{s\in\mathcal T} H(s)
+ \qquad (|\mathcal T|\le n)
+\end{equation}
+for any set $\mathcal T$ of sign pairs. In fact the minimum of $\Phi$ over $0\le\alpha\le L$ is the sum of the $n$ largest values of $H(s)$. Choose these $n$ pairs and set $\alpha$ equal to the smallest selected value. All other terms in the sum of positive parts then vanish, giving equality in \eqref{chambers}. We need only exhibit $n$ pairs whose radii have a sufficiently large sum.
+
+First consider the case of excess one in Figure~\ref{ranges}. For tight-frame poles the complementary projection
+\[
+ P=I_n-\frac dn U^TU
+\]
+has rank $q$ and constant diagonal $q/n$. When $q=1$ it equals $zz^T$ with $|z_i|=1/\sqrt n$. Changing signs of the poles makes all entries of $z$ positive. The resulting Gram matrix has off-diagonal entries $-1/(n-1)$, so the poles are the vertices of a centered regular simplex.
+
+For $n\ge5$ the common-width conclusion for this simplex follows from Jiang and Polyanskii's empty-cap corollary \cite[Corollary~7]{JP} and symmetry. Smaller counts are covered by \cite[Theorem~1.1]{A}. The corollary supplies an open cap of radius $L/n$ missing all $n$ great spheres. It lies in one chamber, so $H(s)\ge L/n$ for the corresponding sign pair. The signs of this chamber are mixed because the vertices sum to zero. Let $k\le n/2$ be the smaller of the two sign counts. Every permutation is realized by an orthogonal transformation, so $\binom nk$ sign pairs have this radius if $k<n/2$. In the balanced case the orbit has size $\binom n{n/2}/2\ge\binom n2/2\ge n$. In either case \eqref{chambers} proves \eqref{target}.
+
+\subsection{Reversing one sign}
+For larger excess there need be no symmetry relating the chambers. Instead we construct their centers. The initial choice is Bang's maximizing sign argument \cite{Bang,Ambrus}. The point of the following proof is to use the neighboring sign choices as well.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $i\ne j$, $|P_{ij}|\le\sqrt{P_{ii}P_{jj}}=q/n$, hence $|u_i^Tu_j|\le q/d=\rho$. Reorient the poles to maximize the norm $t$ of $v=\sum_i u_i$. Writing $a_i=u_i^Tv$, we have
+\[
+ \norm{v-2u_i}^2=t^2+4-4a_i\le t^2,\qquad
+ a_i\ge1,\qquad \sum_i a_i=t^2\le n^2/d .
+\]
+The last bound follows by applying $\norm{U}_{\rm op}=\sqrt{n/d}$ to the all-ones vector.
+
+For each $i$ take the sign pattern of the sum $v-2u_i$, reversing just the $i$th pole. We adjust its coefficient to find a center. Move from $v$ in the direction $-u_i$ by a distance $c\ge0$. The reversed scalar product becomes $c-a_i$ and all the others are at least $1-\rho c$. These bounds agree for
+\[
+ c_i=\frac{1+a_i}{1+\rho},\qquad
+ w_i=v-c_i u_i,\qquad
+ b_i=c_i-a_i=1-\rho c_i=\frac{1-\rho a_i}{1+\rho}.
+\]
+Since $0<c_i\le2a_i$, we have $\norm{w_i}^2=t^2+c_i(c_i-2a_i)\le t^2$. If $b_i>0$, then $w_i\ne0$ and every signed product at $w_i/\norm{w_i}$ is at least $b_i/t$. Thus the zero-width radius $H_i$ of this sign pair is at least $[b_i]_+/t$, using $\arcsin x\ge x$ for $x\ge0$ in its domain. When $b_i\le0$ this bound needs no center.
+
+The $n$ choices are distinct up to simultaneous reversal since $n\ge3$. By \eqref{chambers},
+\[
+ \Phi\ge\sum_i H_i
+ \ge\frac{n/t-\rho t}{1+\rho}
+ \ge\frac{\sqrt d-\rho n/\sqrt d}{1+\rho}
+ =\sqrt d\,g(\rho).
+\]
+The last inequality uses $t\le n/\sqrt d$ and monotonicity in $t$. Since $g$ decreases and $g(1/4)=11/20$, the stated range gives $\Phi\ge33/20>L$. Finally $g(a-1)=1/a+1-a>0$ for $1\le a<(1+\sqrt5)/2$, so $d\ge(L/g(a-1))^2$ suffices for the asymptotic assertion.
+\end{proof}
+
+\begin{corollary}\label{smallcounts}
+At every common width the conjecture holds for tight frames with $q=2$ and $n\ge10$, and with $q=3$ and $n\ge13$.
+\end{corollary}
+\begin{proof}
+The original all-positive choice has zero-width radius at least $1/t\ge\sqrt d/n$ by evaluating at $v/t$. It is distinct from the $n$ reversals. Use it and the largest $n-1$ reversal radii in \eqref{chambers}. The proof above gives
+\[
+ \Phi\ge \frac{\sqrt d}{n}\big(1+(n-1)g(q/d)\big).
+\]
+At $(q,n)=(2,10)$ and $(3,13)$ this gives $119\sqrt8/200$ and $431\sqrt{10}/845$, respectively, both greater than $11/7>L$. At $(3,14)$, \eqref{linear} gives $79/(14\sqrt{11})>11/7$. All larger counts in each family satisfy $d\ge9$ and $q\le d/4$.
+\end{proof}
+
+For the last three rows of Figure~\ref{ranges}, the right side of \eqref{linear} at $(q,d)=(4,13),(5,15),(6,17)$ is, respectively,
+\[
+  \frac{101}{17\sqrt{13}},\qquad \frac{5\sqrt{15}}{12},\qquad
+  \frac{151}{23\sqrt{17}} .
+\]
+Each exceeds $11/7$ by squaring. For fixed $q$, once $g(q/d)$ is positive, $\sqrt d\,g(q/d)$ increases with $d$.
+
+\subsection{A projection estimate without tightness}
+For arbitrary spanning poles we can use all signs, projecting each onto the row space of $U$. This gives a second test which remains meaningful for perturbations of tight frames. Set
+\[
+ P=I_n-U^TF^{-1}U,\qquad \mu=\max_i P_{ii},\qquad T=\tr(F^{-1}).
+\]
+The matrix $P$ is the orthogonal projection onto $\ker U$. Its rank is $q$. For a sign vector $s$, the vector $U^TF^{-1}Us=s-Ps$ is the closest vector to $s$ in the row space of $U$. We use its coordinates before normalizing the proposed center $F^{-1}Us$.
+
+\begin{theorem}\label{proj}
+Let $n\ge4$ and $\beta_i=\alpha$ for every $i$. With independent uniform signs $s_i$, put $D=\E\norm{Ps}_\infty$. Then
+\begin{equation}\label{projbound}
+ \Phi\ge n\arcsin\frac{[1-D]_+}{\sqrt T},
+ \qquad
+ D\le\min\{\sqrt{\mu q},\sqrt{2\mu\log(2n)}\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $z_s=F^{-1}Us$ and $\ell_s=\norm{z_s}$. We claim
+\begin{equation}\label{witness}
+ 1-\norm{Ps}_\infty\le \ell_s\sin(\alpha+r_s).
+\end{equation}
+If the left side is positive, then $s_i u_i^T z_s=1-s_i(Ps)_i>0$ for every $i$. In particular $\ell_s>0$. At $x=z_s/\ell_s$ the smallest signed product is at least $(1-\norm{Ps}_\infty)/\ell_s$. By the definition of $r_s$ its arcsine is at most $\alpha+r_s\le L$. This proves \eqref{witness}. A nonpositive left side needs no choice of center.
+
+Since $\E ss^T=I_n$, we have $\E \ell_s^2=T$. Also $\ell_s^2\le nT$ by Cauchy--Schwarz applied to the rows of $F^{-1}U$. All quantities in \eqref{witness} are even in $s$, so averaging uses $N=2^{n-1}$ pairs with equal probability. The weights
+\[
+ w_s=\frac{\ell_s}{N\sqrt T}
+ \quad\text{satisfy}\quad
+ \sum_s w_s\le1,\qquad 0\le w_s\le\frac{\sqrt n}{N}\le\frac1n .
+\]
+For the last inequality, $2^{n-1}\ge n^{3/2}$ holds at $n=4$ and persists since $(1+1/n)^{3/2}<2$. Average \eqref{witness}, give the remaining weight to $\alpha$, and use concavity of sine on $[0,L]$. This gives
+\[
+ \frac{[1-D]_+}{\sqrt T}
+ \le\sum_s w_s\sin(\alpha+r_s)
+ \le\sin\Big(\alpha+\sum_s w_s r_s\Big).
+\]
+The angle on the right lies in $[0,L]$ and is at most $\alpha+\sum_s r_s/n=\Phi/n$. Taking the inverse sine proves the first assertion.
+
+For the first error estimate use $|(Ps)_i|\le\norm{Pe_i}\norm{Ps}$, where $e_i$ is a coordinate vector. Now $\norm{Pe_i}^2=P_{ii}$ and $\E\norm{Ps}^2=q$. For the second estimate return to independent signs. For $t>0$,
+\[
+ \E e^{t(Ps)_i}=\prod_j\cosh(tP_{ij})
+ \le e^{t^2P_{ii}/2},
+\]
+since $\cosh v\le e^{v^2/2}$ by the power series. The same bound holds with $-t$. Taking the sum over both signs and all coordinates bounds the exponential of the maximum. Jensen's inequality gives
+\[
+ tD\le\log\E e^{t\norm{Ps}_\infty}\le\log(2n)+t^2\mu/2.
+\]
+Choose $t=\sqrt{2\log(2n)/\mu}$ if $\mu>0$. Otherwise $P=0$.
+\end{proof}
+
+For example, if $q$ is fixed and $\mu\le C/n$, $T\le Cn$ with fixed $C>0$, then $\Phi\ge(\sqrt n-\sqrt{Cq})/\sqrt C$ as soon as $n\ge\max(4,Cq)$. In this regime \eqref{target} holds for all large $n$ without requiring $F$ to be scalar.
+
+
+\section{Where a first failure could occur}\label{minimum}
+
+Both sign arguments treat a common width. To analyze unequal widths, we begin by asking what a counterexample would have to look like. A \emph{first failure} means a violation with the fewest zones, allowing all dimensions and all positive half-widths. Every arrangement with fewer zones then satisfies \eqref{target}. The next theorem makes two further choices. We give the argument in arbitrary dimension, extending the selection and Gram variation used for four zones in \cite[\S\S3--4]{A}.
+
+\begin{theorem}\label{select}
+If \eqref{target} fails, take the least failing count $n$. Minimize $\Phi$ over $n$ poles on $\sph^{n-1}$ and half-widths in $[0,L]$. Among the minimizers choose one with the fewest antipodal pairs of cells. Every such choice has positive half-widths and
+\[
+ n\ge5,\qquad 3\le m<n,\qquad 3\le d<n .
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~1.1 of \cite{A} gives $n\ge5$. By projection to the pole span we may realize every arrangement in $\R^n$. Each $h_s$ is continuous by maximization over a fixed compact sphere. Thus a minimum exists, with value less than $L$, and the integer $m$ takes only finitely many values.
+
+No width can vanish. Indeed, cutting a cell of inradius $r$ by a zone of half-width $b$ gives two child radii $r_+,r_-$, possibly zero, with
+\begin{equation}\label{cutone}
+ r\le b+r_++r_-
+\end{equation}
+by \cite[Lemma~2.1]{A}. At $b=0$ this shows that deletion cannot increase $\Phi$, by summing over parent pairs. The conjecture at the smaller count extends to zero widths by continuity. This contradiction proves positivity. Now $m\ge3$ by \cite[Theorem~1.1]{A}, and $d\ge3$ by the rank-one and circle cases in Section~\ref{projection}.
+
+If $m\ge n$, increase every half-width by the smallest positive radius $a$. This is allowed since $B+na\le\Phi<L$. Each signed clearance decreases by $a$, so the change in $\Phi$ is $(n-m)a$. A negative change contradicts minimality. A zero change removes at least one pair without raising $\Phi$, contrary to the last choice.
+
+It remains to exclude $d=n$. Suppose the Gram matrix $G=U^TU$ is positive definite and fix the widths. All symmetric matrices with zero diagonal are then admissible infinitesimal variations of $G$. We use the signs with $h_s\ge0$, one from each pair. The signs with $h_s=0$ must be included since their cells can open under variation.
+
+\smallskip
+\noindent\emph{A smooth upper bound.}
+At a maximizing center $x_s$ call $i$ active when $s_i u_i^T x_s=\sin(\beta_i+r_s)$. The active angular clearances are smooth there since $0<\beta_i+r_s\le\Phi<L$. Their tangential gradients have zero in their convex hull, for otherwise a strict separating direction increases all active clearances. Absorbing the positive derivative factors of the inverse sine, we find a nonzero nonnegative combination of the active signed poles parallel to $x_s$. Its scalar product with $x_s$ is positive. After rescaling, write
+\[
+ x_s=\sum_i a_{si}s_i u_i,\qquad a_{si}\ge0,\qquad
+ a_{si}=0\ \text{off the active set}.
+\]
+Put $v_{si}=a_{si}s_i$ and $f_s(t)=\sum_i a_{si}\sin(\beta_i+t)$. Then $f_s(r_s)=1$, $f'_s(r_s)>0$ and $v_s^TGv_s=1$. For nearby Gram matrices $G'$ the signed clearance varies continuously, as is seen by realizing the poles as columns of $(G')^{1/2}$. Evaluating the same linear combination at a new maximizing center gives
+\[
+ f_s(h_s(G'))\le\sqrt{v_s^TG'v_s}.
+\]
+Here the angles $\beta_i+h_s(G')$ stay in $(0,L)$. Inverting $f_s$ locally gives a smooth upper bound $b_s(G')$ on $h_s(G')$, with equality at $G$ and derivative
+\[
+ Db_s(G)[H]=\frac{v_s^THv_s}{2 f'_s(r_s)} .
+\]
+
+\noindent\emph{The stationarity identity.}
+Sum the bounds $b_s$ for $h_s>0$ and $[b_s]_+$ for $h_s=0$. The negative clearances stay negative locally. Thus the sum has a local minimum at $G$, where it agrees with the radius sum. Its directional derivative is the maximum of
+\[
+ \tr\Big(H\sum_s p_s v_s v_s^T\Big),\qquad
+ p_s=\frac{t_s}{2 f'_s(r_s)},
+\]
+over $t_s=1$ for $h_s>0$ and $0\le t_s\le1$ for $h_s=0$. All these directional derivatives are nonnegative. Hence the off-diagonal parts of the matrices in this maximum form a compact convex set containing zero. Otherwise strict separation gives a zero-diagonal $H$ with negative derivative. Hence for some choice of weights,
+\[
+ \sum_s p_s v_s v_s^T=\diag(D_i),\qquad \sum_iD_i=\sum_s p_s>0.
+\]
+The second identity follows by taking the trace against $G$. Positivity follows from the existence of a cell.
+
+\noindent\emph{Counting each angle once.}
+Discard zero weights and zero diagonal entries. A discarded column has zero coefficients in every retained row. The matrix $O_{si}=\sqrt{p_s}\,v_{si}/\sqrt{D_i}$ has orthonormal columns. The contact equalities give
+\[
+ \sqrt{p_s}=\sum_i |O_{si}|\sin(\beta_i+r_s)\sqrt{D_i}.
+\]
+Cauchy--Schwarz gives
+\[
+ p_s\le\Big(\sum_i D_i\Big)\sum_i O_{si}^2\sin^2(\beta_i+r_s).
+\]
+Summing and cancelling $\sum_i D_i=\sum_s p_s>0$ yields
+\begin{equation}\label{charge}
+ 1\le\sum_{s,i}O_{si}^2\sin^2(\beta_i+r_s).
+\end{equation}
+The array $(O_{si}^2)$ has column sums one and row sums at most one. Fill the row deficits successively with extra columns of sum one. The Birkhoff--von Neumann theorem applied to the resulting doubly stochastic matrix expresses the original array as a convex combination of partial permutation matrices.
+
+Each partial permutation uses each half-width and each radius at most once, so its selected angles sum to at most $\Phi$. For $a,b\ge0$ with $a+b\le L$,
+\[
+ \sin^2(a+b)-\sin^2 a-\sin^2 b=2\sin a\sin b\cos(a+b)\ge0 .
+\]
+Consequently the right side of \eqref{charge} is at most $\sin^2\Phi<1$, a contradiction.
+\end{proof}
+
+At five zones both $m$ and $d$ therefore belong to $\{3,4\}$ for the selected minimum. Its excess is one or two, but neither a tight frame nor a common width is guaranteed. The next restriction needs only the least failing count. It rules out a cell whose inball already has the largest radius allowed by just two of its walls.
+
+\begin{proposition}\label{lune}
+In a first failure orient two poles $u_a,u_b$ arbitrarily. Let $W$ be the intersection of their positive open caps and set $D=\angdist(u_a,-u_b)$. Then
+\begin{equation}\label{luned}
+ 0<L-\Phi+\sum_{C\subset W}r(C)\le (D-\beta_a-\beta_b)/2 .
+\end{equation}
+Here $C$ runs over the cells on the specified sides. The right side is the inradius of $W$.
+\end{proposition}
+\begin{proof}
+Both distances $\angdist(u_a,\pm u_b)$ exceed $\beta_a+\beta_b$. Otherwise choose the sign giving the smaller distance and take a point on the joining arc within $\beta_b$ of the first pole and $\beta_a$ of the second. Coincident poles allow the same choice. The zone about this new pole of half-width $\beta_a+\beta_b$ replaces both. Each of its open sides lies in the corresponding two old sides by the triangle inequality. The new cells thus inject into containing old cells, respecting reversal, contradicting the least count.
+
+Write $t=(D-\beta_a-\beta_b)/2$. Two closed balls of radii $L-\beta_a-t$ and $L-\beta_b-t$ about the positive poles touch along their joining arc since their radii sum to $\pi-D$. This gives the largest possible inscribed radius $t$ in $W$. To bound the radii on the other side, put $\gamma=\beta_a+\beta_b+t$. We have $2\gamma=D+\beta_a+\beta_b<\pi$ by the separation of $u_a$ and $u_b$. Choose a pole $v$ on the arc from $u_a$ to $-u_b$ at distances $\gamma-\beta_a$ and $\gamma-\beta_b$ from its ends. Replace the pair by the zone $(v,\gamma)$. Each new cell with positive $v$ sign lies on the positive $u_a$ and negative $u_b$ sides of the original pair, and different cells there retain different remaining signs. Hence the new functional is at most $\Phi+t-\sum_{C\subset W} r(C)$. It is at least $L$ by the least count.
+\end{proof}
+
+
+\section{Cutting an inscribed ball}\label{balls}
+
+For unequal widths a uniform subtraction as in \eqref{chambers} is unavailable. We start with a few zones and estimate how much inradius their cells can lose to the others.
+
+Let $S$ be a set of at least two zone indices. Fix an open ball $A=A(p,r)$, $0<r<L$, in a cell $Q$ of these zones, with one orientation of $Q$ fixed. Write $W$ for the set of indices outside $S$ whose closed zones meet $A$. We say such a zone \emph{hits} $A$. All other signs are fixed throughout the ball. For $s\in\{\pm1\}^{W}$ put
+\[
+ b_s(A)=\sup_{x\in A}\left[\min\left\{r-\angdist(p,x),\
+ \min_{i\in W}(\arcsin(s_i u_i^Tx)-\beta_i)\right\}\right]_+,
+ \qquad R(A)=\sum_s b_s(A).
+\]
+For $W=\varnothing$ we use just the term $r-\angdist(p,x)$, so $R(A)=r$. We count all signs of the cuts here, since the signs of the parent cell have already been fixed.
+
+\begin{lemma}\label{cut}
+For every arrangement, the sum of the inradii of final cells in $Q$ is at least $R(A)$. Moreover,
+\begin{equation}\label{loss}
+ R(A)\ge \left[r-\sum_{i\in W}\beta_i\right]_+
+\end{equation}
+if $|W|\le3$ or the arrangement is a first failure.
+\end{lemma}
+\begin{proof}
+A positive $b_s(A)$ is the inradius of the piece of $A$ on the indicated sides. Different such pieces belong to distinct final cells, no two antipodal. Now add to the zones in $W$ a single zone of pole $p$ and half-width $L-r$. Its two complementary caps are $A$ and $-A$ (Figure~\ref{aux}). Thus $R(A)$ counts exactly one inradius per pair for this auxiliary arrangement. It has at most four zones in the first case and at most $n-1$ in the second. Apply \cite[Theorem~1.1]{A} or the definition of first failure and subtract $L-r+\sum_{i\in W}\beta_i$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}[shift={(-3,0)}]
+\fill[oldgreen] (0,0) circle (1.56);
+\begin{scope}
+\clip (0,0) circle (1.56);
+\fill[inkblue!35] (-.35,-2) rectangle (.12,2);
+\fill[inkblue!35] (-2,-.48) rectangle (2,-.12);
+\draw[inkblue] (-.35,-2)--(-.35,2) (.12,-2)--(.12,2)
+ (-2,-.48)--(2,-.48) (-2,-.12)--(2,-.12);
+\end{scope}
+\draw (0,0) circle (1.56);
+\foreach \xx/\yy/\txt in {-.84/.64/{-+},.76/.66/{++},-.82/-.89/{--},.73/-.89/{+-}}{
+ \node at (\xx,\yy) {$\txt$};
+}
+\node at (0,-1.95) {Two cuts in $A$};
+\end{scope}
+\begin{scope}[shift={(2.7,0)}]
+\fill[inkblue!40] (0,0) circle (1.56);
+\begin{scope}
+\clip (0,0) circle (1.56);
+\fill[oldgreen] (-2,.9) rectangle (2,2);
+\fill[oldgreen] (-2,-.9) rectangle (2,-2);
+\draw[inkblue] (-2,.9)--(2,.9) (-2,-.9)--(2,-.9);
+\end{scope}
+\draw (0,0) circle (1.56);
+\draw[dashed] (-1.56,0)--(1.56,0);
+\draw[inkblue] (0,0)--(0,1.56) (0,0)--(1.274,.9);
+\draw[inkblue,-{Stealth[length=3pt]}] (0,.785) arc (90:35.24:.785);
+\node at (.265,.505) {$r$};
+\node at (-.5,1.15) {$A$};
+\node at (-.5,-1.15) {$-A$};
+\draw[inkblue] (0,0)--(1.56,0);
+\draw[inkblue,-{Stealth[length=3pt]}] (1.13,0) arc (0:35.24:1.13);
+\draw[thin] (1.05,.30)--(1.84,.43) node[right] {$L-r$};
+\fill (0,1.56) circle (1.5pt) node[above] {$p$};
+\node at (0,-1.95) {The auxiliary zone};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, a schematic view from above the cap. Each surviving choice of sides gives a distinct auxiliary cell in $A$. Right, a meridian section with the auxiliary zone shaded blue. The auxiliary zone has half-width $L-r$, so choosing the cap about $p$ counts each antipodal pair once.}\label{aux}
+\end{figure}
+
+\subsection{An explicit bound for any number of cuts}
+Orient the $k=|W|>0$ cutting poles so $u_i^Tp=\sin a_i\ge0$. Assume $a_i<L$ and write $u_i=p\sin a_i+v_i\cos a_i$ with unit tangent vectors $v_i$. Suppose these vectors are independent and let $H=(v_i^Tv_j)_{i,j\in W}$. Define
+\[
+ \lambda_s=(s^TH^{-1}s)^{-1/2},\quad
+ c_{i,+}=\sin a_i\cos r,\quad c_{i,-}=-\sin a_i,\quad
+ t_{i,s}=\frac{\sin r}{r}\lambda_s\cos a_i.
+\]
+\begin{proposition}\label{off}
+For each sign vector,
+\[
+ b_s(A)\ge\left[\min_{i\in W}
+ \frac{t_{i,s}r+c_{i,s_i}-\beta_i}{1+t_{i,s}}\right]_+ .
+\]
+In particular, if the cutting equators pass through $p$ and $\beta_i\le b$ on $W$, then
+\[
+ R(A)\ge 2^k\frac{[tr-b]_+}{1+t},\qquad
+ t=\frac{\sin r}{r}\sqrt{\frac{\lambda_{\min}(H)}k}.
+\]
+\end{proposition}
+\begin{proof}
+Let $\rho$ denote the first right side and suppose it is positive. Each hit satisfies $a_i<r+\beta_i$, so $c_{i,s_i}-\beta_i<r$ and $\rho<r$. For $V=[v_i]_{i\in W}$ the unit tangent vector $v=\lambda_s VH^{-1}s$ satisfies $v_i^T v=\lambda_s s_i$. Move from $p$ by $\ell=r-\rho$ along $v$. At $x=p\cos\ell+v\sin\ell$,
+\[
+ s_i u_i^T x\ge c_{i,s_i}+t_{i,s}\ell\ge \beta_i+\rho ,
+\]
+using $\sin\ell\ge\ell\sin r/r$. The signed angular clearances are at least $\rho$ since $\arcsin y\ge y$ for $0\le y\le1$. For the last claim use $\lambda_s\ge\sqrt{\lambda_{\min}(H)/k}$ and sum.
+\end{proof}
+
+For example, suppose exactly three zones meet $A$, their equators pass through $p$ at right angles to one another and $r\le\pi/6$. Then $t\ge\sqrt3/\pi>0.55$. If all three half-widths are at most $r/5$, the pieces have total inradius at least $8(0.55-0.2)r/1.55>1.8r$. Cutting can increase the sum substantially.
+
+\subsection{Several parent cells}
+Choose one ball $A_j=A(p_j,t_j)$ in each of several distinct antipodal pairs of $S$-cells. Write $W_j$ for its cuts and $R_j=R(A_j)$. The sets of final pairs counted by different balls are disjoint, so
+\begin{equation}\label{packing}
+ \Phi\ge B+\sum_j R_j .
+\end{equation}
+Put $\delta=\sum_{i\in S}\beta_i+\sum_j t_j-L$. When $\delta\ge0$, a violation would require
+\[
+ \sum_j(t_j-R_j)>\delta+\sum_{i\notin S}\beta_i.
+\]
+Thus if $\delta\ge0$ and $\Phi<L$, either one zone is the sole cut of at least two balls, or some ball with at least two cuts has $R_j<t_j$. Indeed, single cuts lose at most their half-width by Lemma~\ref{cut}. The condition $\delta\ge0$ holds if we use maximal balls of all cell pairs of a proper subsystem known to satisfy \eqref{target}.
+
+The next estimate limits how much a single zone can remove when it is the sole cut of several balls. A lower bound for the sum of the center latitudes will reduce the possible loss. Suppose $\Phi<L$. For a fixed $i\notin S$ let $J=\{j:W_j=\{i\}\}$, $m_i=|J|$ and $a_j=\arcsin|u_i^Tp_j|$ for $j\in J$. Then
+\begin{equation}\label{single}
+ \sum_{j\in J}(t_j-R_j)\le
+ \min\left\{m_i\beta_i,\frac{m_i\beta_i+\sum_{j\in J}t_j-\sum_{j\in J}a_j}{2}\right\}.
+\end{equation}
+Indeed, the piece on the side nearer the center has inradius at least $[\min\{t_j,L-\beta_i,(t_j-\beta_i+a_j)/2\}]_+$, with zero allowed. A positive candidate radius $t$ fits if the two center allowances $t_j-t$ and $L-\beta_i-t$ are nonnegative and sum to at least $L-a_j$, the distance between the cap centers. Since the zone meets the open ball, $a_j<t_j+\beta_i$, while $R_j\ge L-\beta_i$ would give $\Phi\ge B+L-\beta_i\ge L$ by \eqref{packing}. Consequently $t_j-R_j\le(t_j+\beta_i-a_j)/2$. Summing and also using Lemma~\ref{cut} proves \eqref{single}. The cap argument also gives $a_j<L$, since at $a_j=L$ a hit would leave the entire cap of radius $L-\beta_i$ on the side containing its center. Summing \eqref{single} over $i$ leaves the actual signed losses $t_j-R_j$ for multiply cut balls, including negative losses.
+
+For $J\ne\varnothing$ put $F_J=\sum_{j\in J}p_jp_j^T$, $s_*=\max_{j\in J}\sin(\min\{L,t_j+\beta_i\})$. Since $\sum_{j\in J}\sin^2a_j=u_i^TF_Ju_i\ge\lambda_{\min}(F_J)$ and $\sin a_j\le\min(a_j,s_*)$, we have
+\[
+ \sum_{j\in J}a_j\ge
+ \max\{\sqrt{\lambda_{\min}(F_J)},\,\lambda_{\min}(F_J)/s_*\}.
+\]
+For two centers spanning a plane $V$, choose their signs to make their angle $\gamma$ acute or right. Then $\sum_{j\in J}a_j\ge\sin\gamma\,\norm{\operatorname{proj}_V u_i}$. Indeed, for a unit vector in $V$ at angle $\varphi$ to the bisector, the sum of the absolute scalar products with the centers is
+\[
+ 2\max\{\cos(\gamma/2)|\cos\varphi|,\sin(\gamma/2)|\sin\varphi|\}\ge\sin\gamma .
+\]
+To see the inequality, at least one of $|\cos\varphi|\ge\sin(\gamma/2)$ and $|\sin\varphi|\ge\cos(\gamma/2)$ must hold. Apply this to the normalized projection when it is nonzero.
+
+One can also bound how many balls a single zone hits, without assuming a violation. Suppose the $M$ centers form a tight frame in $\R^d$ and all radii equal $r$. If $r+\beta_i<L$ and $i$ hits $k_i>0$ balls, then
+\[
+ M/d=\sum_j(u_i^Tp_j)^2<k_i\sin^2(r+\beta_i)+M-k_i.
+\]
+Thus $k_i<M(d-1)\sec^2(r+\beta_i)/d$, also true for $k_i=0$. If every ball is hit and all these angles are below $L$, summation gives $\sum_{i\notin S}\sec^2(r+\beta_i)>d/(d-1)$. Here tightness concerns the centers. In Theorem~\ref{main} it concerns the poles.
+
+
+\section{Bounds from a basis of poles}\label{basis}
+
+Assume $0<\beta_i<L$ and $n>d\ge2$. In this and the next section we use either of the following hypotheses for bounds on $\Phi$:
+\begin{enumerate}
+\item[(i)] $n-d\le3$,
+\item[(ii)] the arrangement is a first failure.
+\end{enumerate}
+A basis omits exactly $q$ poles. In (i) at most three zones can therefore meet each of its inscribed balls. In (ii) Lemma~\ref{cut} applies regardless of that number. Under (ii) an estimate reaching $L$ rules out the proposed first failure.
+
+For a basis $S$ of $d$ poles let $G_S=U_S^TU_S$, where the columns of $U_S$ are the poles in $S$. Write $e_S=\sum_{i\notin S}\beta_i$ and $b_S=\max_{i\in S}\beta_i$. For each sign pair $s$ on $S$ let $r_s(S)$ be the corresponding radius, zero if empty. Applying Lemma~\ref{cut} to maximal balls for all positive radii gives
+\begin{equation}\label{base}
+ \Phi\ge B+\sum_s[r_s(S)-e_S]_+ .
+\end{equation}
+Indeed the omitted zones that miss a particular ball only enlarge the subtracted sum. This argument also works when more than three zones are omitted but at most three meet each ball used.
+
+\subsection{Two choices of center}
+Write $|v|_S=\norm{U_S G_S^{-1}v}=\sqrt{v^TG_S^{-1}v}$ and $f(t)=\arcsin(t^{-1/2})$ for $t\ge1$. The center $U_SG_S^{-1}s/|s|_S$ has every signed scalar product equal to $1/|s|_S$. Thus
+\begin{equation}\label{simple}
+ r_s(S)\ge [f(|s|_S^2)-b_S]_+.
+\end{equation}
+This loses information if a single zone is much wider than the others. To keep the individual widths, put $a_i=s_i\sin\beta_i$, $b_i=s_i\cos\beta_i$ on $S$. We claim
+\begin{equation}\label{sensitive}
+ r_s(S)\ge \rho:=\frac{[1-|a|_S]_+}{|b|_S}.
+\end{equation}
+If $\rho>0$, then $\rho\le(1-\sin\beta_i)/\cos\beta_i=\tan((L-\beta_i)/2)<L-\beta_i$ for each $i$. Here $|v|_S\ge|v_i|$ by taking the scalar product with $u_i$, and $\tan x<2x$ for $0<x\le\pi/4$ by integration. The vector
+\[
+ z=U_SG_S^{-1}(a\cos\rho+b\sin\rho)
+\]
+has norm at most $|a|_S+\rho|b|_S=1$ and satisfies $s_i u_i^T z=\sin(\beta_i+\rho)>0$. Normalizing proves \eqref{sensitive}.
+
+\subsection{Keeping selected signs together}
+The mean of the quadratic form in \eqref{simple} over all signs is $\tr(G_S^{-1})$. Applying Jensen's inequality at this stage can obscure the contribution of agreeing signs at two nearly parallel poles. Instead, choose a matching $M$ of disjoint pairs in $S$ and prescribe $s_i s_j=\tau_{ij}$ on its edges. Define, for a symmetric matrix $K$ and a vector $w$ on the same index set,
+\begin{equation}\label{moment}
+ A_\tau(K,w)=\sum_i K_{ii}w_i^2+
+ 2\sum_{\{i,j\}\in M}\tau_{ij} K_{ij}w_iw_j .
+\end{equation}
+This is the mean quadratic form of $(w_i s_i)_i$ under the prescription. Each pair and each unmatched index has an independent free sign, so all other mixed terms vanish. Set
+\[
+ X_\tau=A_\tau(K,\mathbf1),\qquad
+ Y_\tau=A_\tau(K,\sin\beta),\qquad
+ Z_\tau=A_\tau(K,\cos\beta),
+\]
+with the functions taken coordinatewise.
+
+\begin{theorem}\label{matched}
+Under (i) or (ii), for any basis $S$ and any matching on it, take $K=G_S^{-1}$. Then
+\begin{align}
+ \Phi&\ge B+2^{d-1}\E_\tau[f(X_\tau)-b_S-e_S]_+,\label{arcs}\\
+ \Phi&\ge B+2^{d-1}\E_\tau
+ \left[\frac{[1-\sqrt{Y_\tau}]_+^2}{\sqrt{Z_\tau}}-e_S\right]_+ .\label{weighted}
+\end{align}
+Here $\E_\tau$ is the uniform average over the $2^{|M|}$ product choices, including one choice for the empty matching.
+\end{theorem}
+\begin{proof}
+Use uniform independent signs and condition on their products in $M$. Inside each class, $X_\tau$ is the mean of $|s|_S^2\ge1$. The function $f$ is decreasing and convex, since $f'(t)=-1/(2t\sqrt{t-1})$ increases for $t>1$ and $f$ is continuous at $1$. Jensen's inequality in \eqref{simple} gives a mean radius at least $f(X_\tau)-b_S$.
+
+For \eqref{sensitive}, let $A=[1-|a|_S]_+$ and $C=|b|_S>0$. All expectations in the next display are conditional. Cauchy--Schwarz gives
+\[
+ [1-\sqrt{Y_\tau}]_+\le\E A,\qquad
+ (\E A)^2\le \E(A/C)\,\E(AC)\le \E(A/C)\sqrt{Z_\tau}
+\]
+since $0\le A\le1$. In either estimate take the positive part after subtracting $e_S$ from the conditional lower bound. This is valid by convexity of $[\,\cdot\,]_+$. Average over the products and multiply by the number $2^{d-1}$ of sign pairs in \eqref{base}.
+\end{proof}
+
+\subsection{Two nearly parallel pairs}
+Consider five equal half-widths $\alpha$ in rank four. For a basis $S$ of four poles split into two pairs, let $X_*=\min_\tau X_\tau$. A single term of \eqref{arcs} gives
+\[
+ \Phi\ge 5\alpha+2[f(X_*)-2\alpha]_+\ge 2f(X_*)+\alpha .
+\]
+Thus a violation requires $\alpha<\pi/10$ and
+\begin{equation}\label{two}
+ X_*>\csc^2\big((L-\alpha)/2\big)=\frac{2}{1-\sin\alpha}.
+\end{equation}
+Let $c_1,c_2$ be the inner products within the two pairs and $\gamma$ the smallest angle between their spans. Then
+\begin{equation}\label{block}
+ X_*\le\frac{1}{\sin^2\gamma}
+ \left(\frac{2}{1+|c_1|}+\frac{2}{1+|c_2|}\right).
+\end{equation}
+To see this, write $G_S$ in blocks $G_1,G_2$ with upper right block $D$. Orthonormalizing each block gives $\norm{G_1^{-1/2}DG_2^{-1/2}}_{\rm op}=\cos\gamma$. Hence the first Schur complement satisfies
+\[
+ G_1-DG_2^{-1}D^T\succeq(\sin^2\gamma)G_1 .
+\]
+The first diagonal block of $G_S^{-1}$ is its inverse, bounded above by $G_1^{-1}/\sin^2\gamma$ in positive semidefinite order. The other block has the corresponding bound. Cross terms between blocks average to zero. For a pair with correlation $c$ the smaller signed quadratic form of its inverse Gram matrix is $2(1-|c|)/(1-c^2)=2/(1+|c|)$. Using these signs proves \eqref{block}. For fixed $\gamma>0$ the right side stays bounded as $|c_1|,|c_2|\to1$, even though $\tr(G_S^{-1})$ diverges. In particular, if the right side of \eqref{block} is at most $2/(1-\sin\alpha)$, then \eqref{two} rules out a violation.
+
+
+\section{Averaging over bases}\label{volume}
+
+The choice of a well-conditioned basis can itself be difficult. We give bounds using the frame operator of any spanning subfamily $R$, keeping the matching even when some of its poles are omitted. Let $V=U_R$, $G=V^TV$, $F_R=VV^T$ and $T_R=\tr(F_R^{-1})$. Choose a $d$-subset $S$ of $R$ with probability
+\[
+ p_S=\frac{\det G_S}{\det F_R}.
+\]
+This is volume sampling \cite{DW}. Cauchy--Binet gives $\sum_S p_S=1$ and only bases have positive probability. Write $\iota_S$ for the inclusion of the coordinates of $S$ into those of $R$. The next estimate specializes the adjugate identity of Rodomanov and Kropotov \cite[Lemma~3.3 and pp.~6--7]{RK} to subsets of size equal to the rank. For $|R|>d$ the same bound follows by taking the trace in the covariance estimate of Rhee, Byun and Seo \cite[Theorem~2.2]{RBS} with design $V^T$ and sample size $d$, then adding the squared norm of the mean. We give a coefficient proof to make the contribution of singular subsets explicit.
+
+\begin{lemma}\label{matrix}
+In positive semidefinite order,
+\begin{equation}\label{kernel}
+ \E_S \iota_S G_S^{-1} \iota_S^T\preceq
+ K_R:=T_R(I-V^TF_R^{-1}V)+V^TF_R^{-2}V .
+\end{equation}
+Equality holds when every $d$-subset of $R$ is a basis. In particular $\tr K_R=(|R|-d+1)T_R$.
+\end{lemma}
+\begin{proof}
+For a vector $x$ indexed by $R$, compute the coefficient of $zt^{d-1}$ in
+\[
+ \det(I+tG+zxx^T).
+\]
+Expanding in principal minors of $tG+zxx^T$, only minors of order $d$ contribute. The coefficient is
+\begin{equation}\label{minor}
+ \sum_{|S|=d} x_S^T\adj(G_S)x_S,\qquad x_S=\iota_S^T x,
+\end{equation}
+where $\adj$ is the classical adjugate. This expression includes singular subsets.
+
+On the other hand the coefficient of $z$ is $x^T\adj(I+tG)x$. In an orthonormal eigenbasis of $G$ the $i$th diagonal entry of this adjugate is $\prod_{j\ne i}(1+t\lambda_j)$, with $\lambda_j$ the eigenvalues of $G$. The $d$ positive eigenvalues are those of $F_R$. The coefficient of $t^{d-1}$ is therefore $\det F_R/\lambda_i$ at a positive eigenvalue and $(\det F_R)T_R$ at zero. Indeed, in the second case we choose all but one of the positive eigenvalues in the product. These are precisely the eigenvalues of $(\det F_R)K_R$ on the indicated spaces. The first term of $K_R$ is $T_R$ times the projection onto $\ker V$, and for $Gx=\lambda x$ with $\lambda>0$ we have $F_R Vx=\lambda Vx$, giving $V^TF_R^{-2}Vx=x/\lambda$.
+
+Thus \eqref{minor} equals $(\det F_R)x^T K_R x$. Each singular term is nonnegative by continuity of the adjugate from positive definite matrices. Dropping these terms and dividing by $\det F_R$ proves the assertion. Summing the eigenvalues gives the trace.
+\end{proof}
+
+For instance, with columns $e_1,e_1,e_2$ in dimension two, each basis has $\tr(G_S^{-1})=2$ whereas $\tr K_R=3$. The missing unit comes from the dependent pair. This is why the estimate in \eqref{kernel} is made on quadratic forms, before separating any mixed terms.
+
+\begin{theorem}\label{volumeest}
+Assume (i) or (ii) of Section~\ref{basis}. Fix a spanning $R$, a matching on $R$ and use $K=K_R$ in \eqref{moment}. Put
+\[
+ \bar e=\sum_{i\notin R}\beta_i+
+       \sum_{i\in R}(1-u_i^TF_R^{-1}u_i)\beta_i,\qquad
+ \bar b=\sum_{S}p_S\max_{i\in S}\beta_i .
+\]
+Then
+\begin{align}
+ \Phi&\ge B+2^{d-1}\E_\tau[f(X_\tau)-\bar b-\bar e]_+,\label{frame}\\
+ \Phi&\ge B+2^{d-1}\E_\tau
+ \left[\frac{[1-\sqrt{Y_\tau}]_+^2}{\sqrt{Z_\tau}}-\bar e\right]_+ .\label{frame2}
+\end{align}
+\end{theorem}
+\begin{proof}
+First, $\bar e=\E_S e_S$. Indeed for $i\in R$ the probability of omitting $i$ is $\det(F_R-u_i u_i^T)/\det F_R=1-u_i^TF_R^{-1}u_i$ by Cauchy--Binet and the determinant lemma.
+
+Choose uniform signs on all of $R$ independently of the basis. Before conditioning, their restriction to each basis is uniform, so \eqref{base} gives
+\[
+ \Phi\ge B+2^{d-1}\E_{S,s}[r_{s|S}(S)-e_S]_+.
+\]
+Now condition on the specified pair products on $R$. The basis law is unchanged. For $x_i=w_i s_i$, apply \eqref{kernel} for each $s$ and then average over the conditioned signs. This gives
+\[
+ \E_{S,s}\big[|x_S|_S^2\mid\tau\big]\le A_\tau(K_R,w).
+\]
+In particular, $X_\tau\ge1$. The choices $w=\mathbf1,\sin\beta,\cos\beta$ give the three upper bounds needed in the proof of Theorem~\ref{matched}. Apply its Jensen and Cauchy--Schwarz arguments to the joint conditional distribution of basis and signs. The function $f$ decreases, and increasing either moment in the second bound can only decrease the quotient. Subtract $\bar b+\bar e$ and $\bar e$, respectively, before taking positive parts, by convexity as in Theorem~\ref{matched}. Finally average over $\tau$.
+\end{proof}
+
+\subsection{Examples}
+With the full frame and the empty matching, common half-width $\alpha$ gives
+\begin{equation}\label{plain}
+ \Phi\ge n\alpha+2^{d-1}
+ \left[\arcsin\frac1{\sqrt{(q+1)\tr(F^{-1})}}-(q+1)\alpha\right]_+ .
+\end{equation}
+Unlike the estimate using the largest diagonal entry of $P$, this test uses just the eigenvalues of $F$.
+
+\smallskip
+\noindent\emph{Five poles of rank four.}
+If $0<\alpha\le0.092$ radians and $\Phi<L$, then \eqref{plain} gives
+\[
+  8f(2\tr(F^{-1}))< L+11\alpha .
+\]
+Consequently $\tr(F^{-1})>4.966$ and $\lambda_{\min}(F)<0.8055$. Indeed $(L+11\alpha)/8<0.32285$, and $\sin(0.32285)<0.3173$ by $\sin x\le x-x^3/6+x^5/120$ at this argument. Thus $2\tr(F^{-1})>1/(0.3173)^2>9.932$ and $\lambda_{\min}(F)\le4/\tr(F^{-1})$. In particular $\norm{F-(5/4)I}_{\rm op}>0.4445$.
+
+For common widths, averaging over the products of a nonempty matching in \eqref{frame} can give a stronger bound than \eqref{plain}. Indeed, $\E_\tau X_\tau=\tr K_R$. If a matched entry of $K_R$ is nonzero, then $X_\tau$ varies, so strict convexity gives $\E_\tau f(X_\tau)> f(\tr K_R)$. For the full frame this strictly increases the lower bound whenever the positive part in \eqref{plain} is nonzero.
+
+\smallskip
+\noindent\emph{Comparing the bounds for one wide zone and five narrow zones.}
+Take the six unit vertices of a regular simplex centered at the origin in $\R^5$. Their Gram matrix has off-diagonal entries $-1/5$, hence $F=(6/5)I$. Use half-widths $17^\circ,1^\circ,1^\circ,1^\circ,1^\circ,1^\circ$. With the full frame and no prescribed pairs, the diagonal entries of $K_R$ are all $25/18$, so
+\[
+ Y=\tfrac{25}{18}(\sin^2(17^\circ)+5\sin^2(1^\circ)),\quad
+ Z=\tfrac{25}{3}-Y,\quad \bar e=B/6,\quad B=22\pi/180 .
+\]
+Using $\sin x\le x$ in radians and $\pi<3.142$ gives $\sqrt Y<0.354$ and $\sqrt Z<2.89$. Thus \eqref{frame2} yields
+\[
+ \Phi\ge 16\frac{(1-\sqrt Y)^2}{\sqrt Z}-\tfrac53 B
+ > 16\frac{0.646^2}{2.89}-\tfrac53\frac{22(3.142)}{180}>1.66>L .
+\]
+Only one pole is omitted from a basis, so this proves \eqref{target} directly. By contrast, with the same empty matching in \eqref{frame}, $\bar b+\bar e=18^\circ$ since each pole is omitted with probability $1/6$. As $f(25/3)<0.36$ by $\sin(0.36)\ge0.36-0.36^3/6$, the right side of \eqref{frame} is less than $B+16(0.36-\pi/10)<1.13$.
+
+\smallskip
+\noindent\emph{A subfamily in a first failure.}
+Suppose five unit poles form a regular simplex in $\R^4$ at half-width $4^\circ$ and ten further poles in that space have half-width $0.1^\circ$ each. Take the five as $R$ with the empty matching. Now $\bar e=5\pi/180$ and $B=21\pi/180$. Since $\tr K_R=32/5$, \eqref{frame} would give, at a first failure,
+\[
+ \Phi\ge B+8\big(f(32/5)-9\pi/180\big)>L
+\]
+by $f(32/5)>\sqrt{5/32}>0.39$. This rules out such a first failure. Here $q=11$, and the comparison does not establish the inequality for arbitrary placements of the ten additional poles without the smaller-count hypothesis.
+
+
+\section{Discussion}
+
+At a common width, selecting a few chambers or averaging over all signs avoids tracking the cuts individually. For unequal widths, the basis method keeps the widths separate but pays for the omitted zones in every parent cell. The number of parent cells that can lose radius to one zone is a particular obstacle at five zones.
+
+\begin{question}[Deletion at five zones]
+If there is a violating minimum selected as in Theorem~\ref{select} with $n=5$, can one choose a zone whose deletion increases the radius sum in at most one parent pair?
+\end{question}
+
+More precisely, for each pair of cells after deletion, compare its radius with the sum of the two child radii before deletion. This includes a parent for which both children were empty. By \eqref{cutone} each positive increase is at most the deleted half-width. A positive answer would therefore give a four-zone violation, settling the five-zone case by contradiction.
+
+How should a stability estimate measure departure from a plane? At unequal widths, a bound in terms of the unweighted poles alone can fail even for a fixed set of poles. For example, in $\R^3$ take $n-1\ge2$ equatorial poles equally spaced modulo antipodes and one pole perpendicular to the equatorial plane. Give the first poles half-width $(L-2\varepsilon)/(n-1)$ and the last half-width $\delta$, with $\varepsilon,\delta>0$ small. On the equator the first zones leave $n-1$ pairs of arcs of length $4\varepsilon/(n-1)$. Projection to the equator gives the corresponding cells inradius $2\varepsilon/(n-1)$. Each splits into at most two children. Thus $\Phi-L\le 2\varepsilon+\delta$, although the third singular value of $U$ equals one, since $UU^T=\diag((n-1)/2,(n-1)/2,1)$.
+
+Write $\sigma_3$ for the third largest singular value.
+\begin{question}[Distance from a plane]
+For fixed $n\ge3$ and pole rank at least three, does $\Phi-L\ge c_n\sigma_3(U)^2$ hold at common widths for some $c_n>0$? For arbitrary widths does such a bound hold with $U$ replaced by $U\diag(\beta_i)$ and possibly a different constant?
+\end{question}
+The weighted matrix loses its transverse column in the limit of the preceding example.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{10}
+\bibitem{Ambrus} G.~Ambrus, \emph{A generalization of Bang's lemma}, \href{https://arxiv.org/abs/2201.08823v4}{arXiv:2201.08823v4} (2022).
+\bibitem{Bang} T.~Bang, \emph{A solution of the \textquotedblleft plank problem\textquotedblright}, Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993. \href{https://doi.org/10.1090/S0002-9939-1951-0046672-4}{doi:10.1090/S0002-9939-1951-0046672-4}
+\bibitem{BL} K.~Bezdek and Z.~L\'angi, \emph{On separability in discrete geometry}, \href{https://arxiv.org/abs/2407.20169v2}{arXiv:2407.20169v2} (2024, revised 12 January 2025).
+\bibitem{BS} K.~Bezdek and R.~Schneider, \emph{Covering large balls with convex sets in spherical space}, Beitr\"age Algebra Geom. \textbf{51} (2010), 229--235. \href{https://arxiv.org/abs/1110.4316}{arXiv:1110.4316}
+\bibitem{DW} M.~Derezi\'nski and M.~K.~Warmuth, \emph{Reverse iterative volume sampling for linear regression}, \href{https://www.jmlr.org/papers/v19/17-781.html}{J. Mach. Learn. Res. \textbf{19} (2018), no.~23, 1--39}.
+\bibitem{A} D.~Goel, \emph{The spherical zone--inradius conjecture holds for up to four zones}, preprint, version 1.00 (11 December 2026). \href{https://hexagonmath.org/2612.01316}{Hexagon 2612.01316} and \href{https://doi.org/10.5281/zenodo.25108767}{doi:10.5281/zenodo.25108767}
+\bibitem{JP} Z.~Jiang and A.~Polyanskii, \emph{Proof of L\'aszl\'o Fejes T\'oth's zone conjecture}, Geom. Funct. Anal. \textbf{27} (2017), 1367--1377. \href{https://arxiv.org/abs/1703.10550}{arXiv:1703.10550}
+\bibitem{P} A.~Polyanskii, \emph{A cap covering theorem}, \href{https://arxiv.org/abs/2006.02192v2}{arXiv:2006.02192v2} (1 March 2021). Numbering follows this preprint. Journal version, Combinatorica \textbf{41} (2021), 695--702.
+\bibitem{RBS} K.~Rhee, H.~Byun and J.~Seo, \emph{Contact geometry and covariance deficits in volume-sampled least squares}, \href{https://arxiv.org/abs/2608.26877v3}{arXiv:2608.26877v3} (2026).
+\bibitem{RK} A.~Rodomanov and D.~Kropotov, \emph{A randomized coordinate descent method with volume sampling}, SIAM J. Optim. \textbf{30} (2020), 1878--1904. Numbering follows \href{https://arxiv.org/abs/1904.04587v2}{arXiv:1904.04587v2}
+\end{thebibliography}
+\end{document}
