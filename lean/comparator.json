@@ -1,0 +1,26 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "TightFrameZones.tight_frame_common_width",
+    "TightFrameZones.theorem_2_2",
+    "TightFrameZones.theorem_3_1_exists",
+    "TightFrameZones.theorem_3_1",
+    "TightFrameZones.theorem_3_1_rank",
+    "TightFrameZones.proposition_3_2",
+    "TightFrameZones.lune_inradius",
+    "TightFrameZones.lemma_4_1_final",
+    "TightFrameZones.lemma_4_1_loss",
+    "TightFrameZones.proposition_4_2",
+    "TightFrameZones.proposition_4_2_equators",
+    "TightFrameZones.theorem_5_1",
+    "TightFrameZones.lemma_6_1",
+    "TightFrameZones.theorem_6_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

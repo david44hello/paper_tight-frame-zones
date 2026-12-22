@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+sha256sum -c FROZEN_STATEMENTS_SHA256SUMS
+if grep -rnE '\b(sorry|admit|native_decide|unsafe|implemented_by|extern|csimp|axiom|debug.skipKernelTC)\b' \
+  SphericalZones.lean SphericalZones TightFrameZones.lean TightFrameZones RegistrySolution.lean \
+  PrintAxioms.lean Audit.lean
+then
+  echo 'Unexpected construct in the solution or a probe.' >&2
+  exit 1
+else
+  status=$?
+  if ((status != 1)); then exit "$status"; fi
+fi
+# The Challenge is scanned too; its only exceptions are the 14 open proofs.
+if grep -nE '\b(sorry|admit|native_decide|unsafe|implemented_by|extern|csimp|axiom|debug.skipKernelTC)\b' \
+  RegistryChallenge.lean | grep -vxE '[0-9]+:  sorry'
+then
+  echo 'Unexpected construct in the Challenge.' >&2
+  exit 1
+fi
+test "$(grep -c '^  sorry$' RegistryChallenge.lean)" = 14
+test "$(grep -ow 'sorry' RegistryChallenge.lean | wc -l)" = 14
+lake env lean --version
+lake build
+lake build RegistryChallenge RegistrySolution
+python3 scripts/audit.py
