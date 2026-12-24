@@ -1,0 +1,240 @@
+version: v0.4
+project:
+  name: >-
+    Equal-width tight-frame cases, first failures and spectral bounds for the spherical
+    zone-inradius inequality
+  description: >-
+    On the unit sphere of R^D with D >= 2, take n closed zones with unit poles u_i and angular
+    half-widths beta_i. Let Phi be the sum of the half-widths and of one inradius for each antipodal
+    pair of components of the uncovered set. The spherical zone-inradius conjecture says Phi >=
+    pi/2. Fourteen compared theorems state all ten numbered results of the source paper. Theorem 1.1
+    and Corollary 2.1: if the poles form a tight frame of rank d with excess q = n - d and all
+    half-widths equal one alpha in [0, pi/2], then Phi >= pi/2 when d >= 9 and n <= 5d/4, when q = 2
+    and n >= 10, when q = 3 and n >= 13, and, for 1 <= a < (1 + sqrt 5)/2, when n <= ad and d >=
+    (pi/(2 g(a - 1)))^2 with g(rho) = 1/(1 + rho) - rho; for n >= 3 there are two explicit lower
+    bounds on Phi. Theorem 2.2: for n >= 4 poles that span R^D and one common half-width, a lower
+    bound on Phi through the frame operator and the projection onto the kernel of the pole matrix.
+    Theorem 3.1: if the conjecture fails and n is the least number of zones for which it fails, then
+    among n unit poles in R^n with half-widths in [0, pi/2] Phi has a minimizer with the fewest
+    components, and each such minimizer has positive half-widths, n >= 5, at least 3 and fewer than
+    n antipodal pairs of components, and poles of rank at least 3 and less than n. Proposition 3.2:
+    in a violation with the fewest zones, a bound for the inradii inside the intersection of two
+    open caps, and the inradius of this intersection. Lemma 4.1 and Proposition 4.2: lower bounds
+    for the inradii that remain when further zones cut a ball inscribed in a cell. Theorem 5.1 and
+    Theorem 6.2: for half-widths in (0, pi/2) and rank d with 2 <= d < n, lower bounds on Phi from a
+    basis of the poles, and from volume sampling of the bases of a spanning subfamily, if n - d <= 3
+    or in a violation with the fewest zones. Lemma 6.1: a bound for the mean of the inverse Gram
+    matrices under volume sampling. No result from the literature is assumed. The general conjecture
+    remains open.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG]
+  msc2020: ["52C17", "52C35", "42C15"]
+sources:
+- title: >-
+    Equal-width tight-frame cases and spectral bounds for the spherical zone–inradius conjecture
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25128820
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25128820
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25128820 is the concept DOI for all versions, and
+    10.5281/zenodo.25128821 is version 1.00 of December 12, 2026. The compared statements follow
+    Theorems 1.1, 2.2, 3.1, 5.1 and 6.2, Corollary 2.1, Propositions 3.2 and 4.2 and Lemmas 4.1 and
+    6.1 with the numbers of version 1.00.
+- title: "The spherical zone–inradius conjecture holds for up to four zones"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25108766
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25108766
+  relationship: other
+  note: >-
+    The earlier paper by the same author. Its Lean library is part of this package as SphericalZones
+    and proves the four-zone theorem and the two-pair theorem. Theorem 3.1, Lemma 4.1 (9), Theorem
+    5.1 and Theorem 6.2 use them. They are not compared here.
+- title: "On separability in discrete geometry"
+  authors: ["Károly Bezdek", "Zsolt Lángi"]
+  id: arXiv:2407.20169v2
+  type: paper
+  location: https://arxiv.org/abs/2407.20169v2
+  relationship: background
+  note: "Section 2.3, Conjecture 2: the full widths and all component inradii add up to at least pi."
+- title: "A cap covering theorem"
+  authors: ["Alexandr Polyanskii"]
+  id: arXiv:2006.02192v2
+  type: paper
+  location: https://arxiv.org/abs/2006.02192v2
+  relationship: background
+  note: >-
+    Page 5, Conjecture 8 states the problem, credits it to Maxim Didid and prints the bound 2 pi. One
+    zone already gives pi. The paper uses the enclosure theorem (Theorem 5) for one pair of cells,
+    outside the comparison.
+- title: "Proof of László Fejes Tóth’s zone conjecture"
+  authors: ["Zilin Jiang", "Alexandr Polyanskii"]
+  id: 10.1007/s00039-017-0427-6
+  type: paper
+  location: https://doi.org/10.1007/s00039-017-0427-6
+  relationship: background
+  note: >-
+    The paper uses their empty-cap result for the common-width simplex with n >= 5. The library
+    proves the cap that it needs (empty_cap) from the covering bound in SphericalZones. Outside the
+    comparison.
+- title: "A randomized coordinate descent method with volume sampling"
+  authors: ["Anton Rodomanov", "Dmitry Kropotov"]
+  id: arXiv:1904.04587v2
+  type: paper
+  location: https://arxiv.org/abs/1904.04587v2
+  relationship: background
+  note: >-
+    Lemma 6.1 of the paper specializes their adjugate identity to subsets of size equal to the rank.
+    Lean proves Lemma 6.1 in full.
+related_formalizations:
+- id: https://github.com/david44hello/paper_spherical-zone-inradius/tree/1719fb797371e13cd451789fb009c63b5db35dd6/lean
+  relationship: builds-on
+  note: >-
+    The Lean library SphericalZones of the earlier paper on up to four zones (tag v2.01, registry
+    entry PALOMAR-2026-12-14-000031). It is part of this package with the same statements and proofs.
+    Its definitions of zones, components and inradii now stand in TightFrameZones/Defs/All.lean,
+    together with the other definitions of the compared statements.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Spherical zones and inradii: tight frames, first failures and spectral bounds
+  abstract: >-
+    Lean 4 proofs of all ten numbered results of a paper on the spherical zone-inradius conjecture,
+    which says that the half-widths of closed zones on a sphere and one inradius for each antipodal
+    pair of uncovered components add up to at least pi/2. The conjecture is proved for zones of one
+    common width whose poles form a tight frame of rank d >= 9 with at most 5d/4 poles, for tight
+    frames of excess two with n >= 10 and of excess three with n >= 13, and, for each fixed a below
+    the golden ratio, for tight frames with at most ad poles once d is at least an explicit bound in
+    a. A second bound holds for any n >= 4 spanning poles of one common width. For unequal widths,
+    the least counterexample is restricted (at least five zones, and both the rank and the number of
+    antipodal pairs of components between 3 and n - 1 for a minimizer in R^n with the fewest
+    components), and there are lower bounds from a basis of the poles, from matchings and from
+    volume sampling when the number of poles exceeds the rank by at most three, or in a violation
+    with the fewest zones. The proofs use Mathlib and the included library of the earlier paper on
+    up to four zones. No result from the literature is assumed, and the general conjecture remains
+    open.
+status:
+  completeness: complete
+  scope: >-
+    The 14 compared theorems state all ten numbered results of the paper. The library proves 150
+    further theorems. Seven are the parts of tight_frame_common_width. The others are not compared.
+    Among them are the ranges in Figure 1, the low-rank and simplex cases, the packing bounds of
+    Section 4.2, equations (12) to (14), (18), (19), (21) and (24), the examples of Sections 6 and
+    7, and many steps of the printed proofs. CLAIM_MAP.tsv lists all 164. The printed Gram-variation
+    proof of d < n in Theorem 3.1 is stated only in part, as separate lemmas; Lean proves this bound
+    by another route. AUDIT_NOTES.md names what is missing there.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    (1) Phi is formalized as the half-widths plus half the sum of the inradii of all components.
+    Opposite components are distinct and have equal inradii. The inequality Phi >= pi/2 is stated in
+    doubled form, and the finiteness of the set of components is part of each claim. Theorem 3.1
+    uses the sum over sign patterns (total), which the library proves equal to Phi. (2) The rank is
+    the dimension of the span of the poles, which may be a proper subspace, and the tight-frame
+    condition is imposed on that span. (3) Theorem 1.1, Corollary 2.1, Theorem 2.2, the first
+    assertion of Lemma 4.1 and Proposition 4.2 allow half-widths equal to 0. The paper starts from
+    positive half-widths. (4) The mean over uniform signs is the average over all 2^n sign patterns.
+    (5) Theorem 3.1 is three theorems, and it counts components, 2m, instead of antipodal pairs, m.
+    (6) Lemma 6.1 and Theorem 6.2 are stated for poles that span R^D, and the inequality of Lemma
+    6.1 through quadratic forms. (7) In Proposition 4.2 the least eigenvalue is the smallest
+    Rayleigh quotient. (8) In three definitions the scalar product is written in coordinates or the
+    number 2 as a cast natural number. These forms are definitionally equal to the usual ones.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: TightFrameZones
+  statements:
+  - source: "Theorem 1.1 and Corollary 2.1. Let u_1, …, u_n be unit poles in ℝ^D, D ≥ 2, that form a tight frame of rank d (the dimension of their span, which may be a proper subspace), let all half-widths be α ∈ [0, π/2], and let ρ = q/d = (n - d)/d. (i) d ≥ 9 and n ≤ 5d/4 give Φ ≥ π/2. (ii) n ≥ 3 gives Φ ≥ √d g(ρ). (iii) n ≥ 3 gives Φ ≥ (√d/n)(1 + (n-1) g(ρ)). (iv) q = 2, n ≥ 10 and (v) q = 3, n ≥ 13 give Φ ≥ π/2. (vi) For 1 ≤ a < (1+√5)/2, n ≤ a d and d ≥ (π/(2 g(a-1)))² give Φ ≥ π/2. Finally, for each such a a rank d₀ that depends on a alone suffices."
+    lean: TightFrameZones.tight_frame_common_width
+    module: RegistryChallenge
+    status: proved
+    note: "One conjunction of seven parts. Each part is also a separate theorem of the library. (iii) is the bound in the proof of Corollary 2.1."
+  - source: "Theorem 2.2 (projection estimate). Let n ≥ 4 unit poles span ℝ^D, D ≥ 2, and let all half-widths be α ∈ [0, π/2]. With the frame operator F, the projection P onto the kernel of the pole matrix and uniform random signs s, Φ ≥ n arcsin([1 - E‖Ps‖_∞]_+ / √(tr F⁻¹)), and E‖Ps‖_∞ ≤ min(√(μ (n - D)), √(2 μ log(2n))) with μ = max_i P_ii. The poles need not form a tight frame."
+    lean: TightFrameZones.theorem_2_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, existence. Suppose that Φ ≥ π/2 fails for some arrangement (Fails: unit poles in some ℝ^D, D ≥ 2, half-widths in (0, π/2]), and let n be the least number of zones for which it fails. Then among all n unit poles in ℝ^n with half-widths in [0, π/2] the minimum of Φ is attained, and some minimizer has the fewest components."
+    lean: TightFrameZones.theorem_3_1_exists
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1. Suppose that Φ ≥ π/2 fails for some arrangement, let n be the least number of zones for which it fails, and take any selection as in theorem_3_1_exists. It has Φ < π/2, positive half-widths, n ≥ 5, 3 ≤ m < n and 3 ≤ d. Here d is the rank of the poles and m the number of antipodal pairs of cells. The statement counts components, so it reads 6 ≤ 2m < 2n. The bound d < n is theorem_3_1_rank."
+    lean: TightFrameZones.theorem_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1, the rank. Under the hypotheses of theorem_3_1 every such selection has d < n."
+    lean: TightFrameZones.theorem_3_1_rank
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.2. In a first failure (a violation of the conjecture with the fewest zones) let a ≠ b be two zones, let W be the intersection of the open caps on the positive sides of u_a and u_b, and let δ be the angle between u_a and -u_b. Then 0 < π/2 - Φ + ∑_{K ⊆ W} r(K) ≤ (δ - β_a - β_b)/2, where K runs over the components inside W. The other orientations follow when the sign of a pole is changed. That the right side is the inradius of W is lune_inradius."
+    lean: TightFrameZones.proposition_3_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.2, the right side. Let D ≥ 2, unit poles and 0 ≤ β_i ≤ π/2, and let β_a + β_b be smaller than the angles between u_a and u_b and between u_a and -u_b. This holds in a first failure, that is, a violation of the conjecture with the fewest zones (first_failure_separated in the library). Then the lune W has the inradius (δ - β_a - β_b)/2, where δ is the angle between u_a and -u_b."
+    lean: TightFrameZones.lune_inradius
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 4.1, first assertion. Let D ≥ 2, n ≥ 1, unit poles and 0 ≤ β_i ≤ π/2. Let the open ball A of center p and radius 0 < r < π/2 lie in the cell Q of the zones in S with the orientation e, and let W be the set of zones outside S that meet A. Then there are finitely many components, and the inradii of the components inside Q sum to at least R(A)."
+    lean: TightFrameZones.lemma_4_1_final
+    module: RegistryChallenge
+    status: proved
+    note: "b_s(A) is the radius of the piece of the ball A on the sides s of the zones in W, or 0 if there is no such piece. R(A) is the sum of b_s(A) over all choices of sides s."
+  - source: "Lemma 4.1, inequality (9). Let D ≥ 2, unit poles, 0 < β_i ≤ π/2, and let S have at least two zones. Let the open ball A of center p and radius 0 < r < π/2 lie in the cell Q of the zones in S with the orientation e, and let W be the set of zones outside S that meet A. If W has at most three zones or the arrangement is a first failure (a violation of the conjecture with the fewest zones), then R(A) ≥ [r - ∑_{i ∈ W} β_i]_+."
+    lean: TightFrameZones.lemma_4_1_loss
+    module: RegistryChallenge
+    status: proved
+    note: "b_s(A) is the radius of the piece of the ball A on the sides s of the zones in W, or 0 if there is no such piece. R(A) is the sum of b_s(A) over all choices of sides s."
+  - source: "Proposition 4.2. Let D ≥ 2, unit poles and 0 ≤ β_i ≤ π/2. Let the open ball A of center p and radius 0 < r < π/2 lie in the cell Q of the zones in S with the orientation e, and let W be the set of zones outside S that meet A. Let W be nonempty, and for i ∈ W let u_i = p sin a_i + v_i cos a_i with 0 ≤ a_i < π/2 and linearly independent unit vectors v_i orthogonal to p. Let H be their Gram matrix. For a sign vector s on W put λ_s = (sᵀ H⁻¹ s)^(-1/2), t_i = (sin r / r) λ_s cos a_i, and c_i = sin a_i cos r if s_i = +, c_i = -sin a_i if s_i = -. Then b_s(A) ≥ [min_{i ∈ W} (t_i r + c_i - β_i)/(1 + t_i)]_+."
+    lean: TightFrameZones.proposition_4_2
+    module: RegistryChallenge
+    status: proved
+    note: "b_s(A) is the radius of the piece of the ball A on the sides s of the zones in W, or 0 if there is no such piece. R(A) is the sum of b_s(A) over all choices of sides s."
+  - source: "Proposition 4.2, second assertion. Let D ≥ 2, unit poles and 0 ≤ β_i ≤ π/2. Let the open ball A of center p and radius 0 < r < π/2 lie in the cell Q of the zones in S with the orientation e, and let W be the set of zones outside S that meet A. Let W have k ≥ 1 zones whose poles are orthogonal to p and linearly independent, with Gram matrix H, and let β_i ≤ b on W. Then R(A) ≥ 2^k [t r - b]_+ / (1 + t) with t = (sin r / r) √(λ_min(H)/k)."
+    lean: TightFrameZones.proposition_4_2_equators
+    module: RegistryChallenge
+    status: proved
+    note: "b_s(A) is the radius of the piece of the ball A on the sides s of the zones in W, or 0 if there is no such piece. R(A) is the sum of b_s(A) over all choices of sides s."
+  - source: "Theorem 5.1. Let D ≥ 2, unit poles of rank d with 2 ≤ d < n, 0 < β_i < π/2, and let (i) n - d ≤ 3 or (ii) the arrangement be a first failure (a violation of the conjecture with the fewest zones). Let S be a basis, so d linearly independent poles, M a matching on S and K = G_S⁻¹. Put B = ∑ β_i, let e_S be the sum of the half-widths outside S, b_S the largest one in S, and X_τ, Y_τ, Z_τ the moments A_τ(K, w) for w = 1, sin β, cos β. With f(t) = arcsin(t^(-1/2)) and the uniform mean E_τ over the product choices, Φ ≥ B + 2^(d-1) E_τ[f(X_τ) - b_S - e_S]_+ and Φ ≥ B + 2^(d-1) E_τ[[1 - √Y_τ]_+² / √Z_τ - e_S]_+."
+    lean: TightFrameZones.theorem_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 6.1. Let m vectors span ℝ^D, with matrix V and F = V Vᵀ. Choose a D-subset S with probability p_S = det G_S / det F (volume sampling). For every x, the mean of x_Sᵀ G_S⁻¹ x_S is at most xᵀ K_R x, where K_R = tr(F⁻¹) (1 - Vᵀ F⁻¹ V) + Vᵀ F⁻² V, with equality if every D-subset is linearly independent. Moreover tr K_R = (m - D + 1) tr(F⁻¹). The vectors need not have length one."
+    lean: TightFrameZones.lemma_6_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.2. Let n > D ≥ 2 unit poles span ℝ^D, 0 < β_i < π/2, and let (i) n - D ≤ 3 or (ii) the arrangement be a first failure (a violation of the conjecture with the fewest zones). Let R be a subfamily that spans ℝ^D, M a matching on R and K = K_R as in lemma_6_1. Let b̄ be the mean of the largest half-width in S over volume sampling of D-subsets S of R, and let ē be the sum of the half-widths outside R and of (1 - u_iᵀ F_R⁻¹ u_i) β_i over i ∈ R. With B, f, E_τ and the moments as in theorem_5_1, Φ ≥ B + 2^(D-1) E_τ[f(X_τ) - b̄ - ē]_+ and Φ ≥ B + 2^(D-1) E_τ[[1 - √Y_τ]_+² / √Z_τ - ē]_+."
+    lean: TightFrameZones.theorem_6_2
+    module: RegistryChallenge
+    status: proved
