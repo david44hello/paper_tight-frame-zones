@@ -1,9 +1,9 @@
 # Equal-width tight-frame cases and spectral bounds for the spherical zone–inradius conjecture
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-24)  
+**Version:** `v3` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/SFTWS.VPNOA  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25587213  
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25703186  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25128820  
 **Hexagon Math:** https://hexagonmath.org/2612.01417
 
@@ -15,7 +15,7 @@ The spherical zone–inradius conjecture asks whether the widths of equatorial b
 
 Lean 4 source: https://github.com/david44hello/paper_tight-frame-zones/tree/main/lean (checked with lake comparator using nanoda 0.4.32). All 14 checked statements (Theorem 1.1 with Corollary 2.1, Theorem 2.2, Theorem 3.1 in three parts, Proposition 3.2, Lemma 4.1 and Proposition 4.2 in two parts each, Theorem 5.1, Lemma 6.1 and Theorem 6.2) are proved unconditionally using only Lean's three standard axioms.
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000281&version=1
 
@@ -23,8 +23,8 @@ Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_tight-
 
 ## Contents
 
-- `paper/Goel_Tight_Frame_Zones_v2.pdf`: the paper (v2, 15 pages).
-- `paper/Goel_Tight_Frame_Zones_v2.tex`: its LaTeX source.
+- `paper/Goel_Tight_Frame_Zones_v3.pdf`: the paper (v3, 15 pages).
+- `paper/Goel_Tight_Frame_Zones_v3.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
@@ -40,7 +40,7 @@ Earlier versions remain available at their tags.
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 03:48:10 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981388** (`2026-12-24 04:19:06 UTC`)
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_tight-frame-zones/blob/main/timestamps/v2/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2/SHA256SUMS.txt`](https://github.com/david44hello/paper_tight-frame-zones/blob/main/timestamps/v2/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 03:48:10 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981388** (`2026-12-24 04:19:06 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
